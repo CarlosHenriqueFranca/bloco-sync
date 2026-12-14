@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bloco Sync</title>
+  <meta name="theme-color" content="#FFFCF2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bloco Sync">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="app.css?v=1f80d2f5cc">
+</head>
+<body>
+  <!-- Tela do código -->
+  <section id="setup" class="view" hidden>
+    <div class="setup-wrap">
+      <div class="brand">
+        <img src="icon-192.png" alt="" width="56" height="56">
+        <div>
+          <h1>Bloco Sync</h1>
+          <p class="lead">Suas notas no celular e nos computadores, sempre iguais.</p>
+        </div>
+      </div>
+      <form id="setupForm" class="card" autocomplete="off">
+        <h2>Digite seu código</h2>
+        <p>Use o <b>mesmo código</b> que você digitou no Bloco Sync dos computadores.</p>
+        <input id="codeInput" class="code-input" placeholder="Digite seu código" autocomplete="off"
+          autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" aria-label="Seu código">
+        <p id="codePreview" class="preview" aria-live="polite"></p>
+        <button id="codeBtn" class="btn primary wide" type="submit">Entrar</button>
+        <p id="setupMsg" class="msg" role="alert"></p>
+        <p class="hint">Maiúsculas, acentos e espaços não contam. Guarde o código: quem souber ele vê suas notas.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Lista de notas -->
+  <section id="list" class="view" hidden>
+    <header class="top">
+      <h1>Notas</h1>
+      <button id="statusBtn" class="status" type="button" aria-label="Situação da sincronização">
+        <span class="dot"></span><span id="statusText">…</span>
+      </button>
+      <button id="menuBtn" class="icon-btn" type="button" aria-label="Mais opções">⋯</button>
+    </header>
+    <p id="banner" class="banner" hidden></p>
+    <main id="cards" class="cards"></main>
+    <p id="empty" class="empty" hidden>Nenhuma nota ainda.<br>Toque em <b>Nova nota</b> para criar.</p>
+    <button id="newBtn" class="fab" type="button">+ Nova nota</button>
+  </section>
+
+  <!-- Nota aberta -->
+  <section id="editor" class="view" hidden>
+    <header class="bar">
+      <button id="backBtn" class="text-btn" type="button">‹ Notas</button>
+      <span class="grow"></span>
+      <button id="copyBtn" class="text-btn" type="button">Copiar</button>
+      <button id="colorBtn" class="text-btn" type="button">Cor</button>
+      <button id="delBtn" class="text-btn danger" type="button">Excluir</button>
+    </header>
+    <div id="colors" class="colors" hidden></div>
+    <textarea id="text" placeholder="Escreva aqui…" spellcheck="true"></textarea>
+  </section>
+
+  <!-- Menu -->
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Opções">
+      <p id="sheetStatus" class="sheet-status"></p>
+      <button id="syncNowBtn" class="sheet-item" type="button">Sincronizar agora</button>
+      <button id="installBtn" class="sheet-item" type="button">Instalar no celular</button>
+      <button id="logoutBtn" class="sheet-item danger" type="button">Sair deste aparelho</button>
+      <button id="sheetClose" class="sheet-item cancel" type="button">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Como instalar -->
+  <div id="install" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-label="Instalar no celular">
+      <h2>Instalar no celular</h2>
+      <p class="install-lead">Assim o Bloco Sync ganha um ícone na tela e abre como um app.</p>
+      <ol class="steps">
+        <li><b>iPhone (Safari):</b> toque em <b>Compartilhar</b> <span class="ios-share">⬆︎</span> e depois em <b>Adicionar à Tela de Início</b>.</li>
+        <li><b>Android (Chrome):</b> toque em <b>⋮</b> e depois em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>
+        <li>Abra pelo ícone novo e digite o seu código uma vez.</li>
+      </ol>
+      <button id="installClose" class="btn primary wide" type="button">Entendi</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js?v=1f80d2f5cc"></script>
+</body>
+</html>
